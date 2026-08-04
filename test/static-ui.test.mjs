@@ -21,3 +21,13 @@ test("submission flow has submit, thank you, share, and disconnect controls", as
   assert.match(html, /id="submittedShareX"/);
   assert.match(html, /id="submittedSheet"/);
 });
+
+test("Vercel deploy uses an explicit static build output", async () => {
+  const vercel = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
+  const packageJson = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
+
+  assert.equal(vercel.framework, null);
+  assert.equal(vercel.outputDirectory, "dist");
+  assert.equal(vercel.buildCommand, "npm run build");
+  assert.equal(packageJson.scripts.build, "node scripts/build.mjs");
+});

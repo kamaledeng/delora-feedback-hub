@@ -21,6 +21,14 @@ npm start
 
 Open `http://localhost:4173`.
 
+## Vercel Deploy
+
+Use these settings if Vercel asks:
+
+- Framework Preset: Other
+- Build Command: `npm run build`
+- Output Directory: `dist`
+
 ## Google Sheets
 
 Paste `google-apps-script/Code.gs` into Apps Script, deploy it as a Web App, then use the `/exec` URL in the app.
