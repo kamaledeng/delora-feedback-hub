@@ -234,7 +234,7 @@ async function sendToGoogleSheet() {
     elements.sheetStatus.textContent = error?.message || "Could not send to Apps Script.";
   } finally {
     elements.sendToSheet.disabled = false;
-    elements.sendToSheet.textContent = "Send to Google Sheet";
+    elements.sendToSheet.textContent = "Submit Feedback";
   }
 }
 

@@ -33,6 +33,13 @@ test("primary feedback actions stay focused on submit only", async () => {
   assert.doesNotMatch(actionsMarkup, /Share to X/);
 });
 
+test("app script never resets the submit button to Google Sheet wording", async () => {
+  const app = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
+
+  assert.doesNotMatch(app, /Send to Google Sheet/);
+  assert.match(app, /Submit Feedback/);
+});
+
 test("Apps Script code accepts form payload submissions", async () => {
   const code = await readFile(new URL("../google-apps-script/Code.gs", import.meta.url), "utf8");
 
