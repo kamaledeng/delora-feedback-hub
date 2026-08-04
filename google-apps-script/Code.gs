@@ -10,7 +10,7 @@ function doGet() {
 
 function doPost(e) {
   try {
-    const payload = JSON.parse(e.postData.contents || "{}");
+    const payload = parsePayload(e);
     const sheet = getTargetSheet(payload.sheetName || DEFAULT_SHEET_NAME);
     const headers = normalizeHeaders(payload.headers || []);
     const row = payload.row || {};
@@ -29,6 +29,14 @@ function doPost(e) {
       message: error.message,
     });
   }
+}
+
+function parsePayload(e) {
+  if (e.parameter && e.parameter.payload) {
+    return JSON.parse(e.parameter.payload);
+  }
+
+  return JSON.parse((e.postData && e.postData.contents) || "{}");
 }
 
 function getTargetSheet(sheetName) {

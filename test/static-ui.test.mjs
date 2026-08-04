@@ -22,6 +22,13 @@ test("submission flow has submit, thank you, share, and disconnect controls", as
   assert.match(html, /id="submittedSheet"/);
 });
 
+test("Apps Script code accepts form payload submissions", async () => {
+  const code = await readFile(new URL("../google-apps-script/Code.gs", import.meta.url), "utf8");
+
+  assert.match(code, /function parsePayload/);
+  assert.match(code, /e\.parameter\.payload/);
+});
+
 test("Vercel deploy uses an explicit static build output", async () => {
   const vercel = JSON.parse(await readFile(new URL("../vercel.json", import.meta.url), "utf8"));
   const packageJson = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));

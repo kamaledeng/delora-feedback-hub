@@ -264,14 +264,7 @@ async function sendToGoogleSheet() {
   elements.sheetStatus.textContent = "Sending feedback to Google Sheets...";
 
   try {
-    await fetch(endpoint, {
-      method: "POST",
-      mode: "no-cors",
-      headers: {
-        "Content-Type": "text/plain;charset=utf-8",
-      },
-      body: JSON.stringify(buildSpreadsheetPayload(state.answers, spreadsheetMeta())),
-    });
+    await postToAppsScript(endpoint, buildSpreadsheetPayload(state.answers, spreadsheetMeta()));
 
     showSubmitSuccess();
   } catch (error) {
@@ -280,6 +273,50 @@ async function sendToGoogleSheet() {
     elements.sendToSheet.disabled = false;
     elements.sendToSheet.textContent = "Send to Google Sheet";
   }
+}
+
+function postToAppsScript(endpoint, payload) {
+  return new Promise((resolve, reject) => {
+    const frameName = `delora_sheet_${Date.now()}`;
+    const iframe = document.createElement("iframe");
+    const form = document.createElement("form");
+    const input = document.createElement("input");
+    let completed = false;
+
+    iframe.name = frameName;
+    iframe.hidden = true;
+    form.method = "POST";
+    form.action = endpoint;
+    form.target = frameName;
+    form.hidden = true;
+    input.type = "hidden";
+    input.name = "payload";
+    input.value = JSON.stringify(payload);
+
+    const cleanup = () => {
+      form.remove();
+      iframe.remove();
+    };
+
+    const timeout = window.setTimeout(() => {
+      if (completed) return;
+      completed = true;
+      cleanup();
+      reject(new Error("Apps Script submit timed out. Check the Web App URL and access setting."));
+    }, 12000);
+
+    iframe.addEventListener("load", () => {
+      if (completed) return;
+      completed = true;
+      window.clearTimeout(timeout);
+      cleanup();
+      resolve();
+    });
+
+    form.append(input);
+    document.body.append(iframe, form);
+    form.submit();
+  });
 }
 
 function showSubmitSuccess() {
