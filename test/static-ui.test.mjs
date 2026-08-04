@@ -50,8 +50,11 @@ test("app script never resets the submit button to Google Sheet wording", async 
 test("Apps Script code accepts form payload submissions", async () => {
   const code = await readFile(new URL("../google-apps-script/Code.gs", import.meta.url), "utf8");
 
-  assert.match(code, /function parsePayload/);
+  assert.match(code, /function readPayload/);
   assert.match(code, /e\.parameter\.payload/);
+  assert.match(code, /function testWrite/);
+  assert.match(code, /function saveFeedback/);
+  assert.match(code, /doGet\(\)/);
 });
 
 test("Vercel deploy uses an explicit static build output", async () => {

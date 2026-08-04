@@ -236,22 +236,14 @@ function postToAppsScript(endpoint, payload) {
   return new Promise((resolve, reject) => {
     const frameName = `delora_sheet_${Date.now()}`;
     const iframe = document.createElement("iframe");
-    const form = document.createElement("form");
-    const input = document.createElement("input");
     let completed = false;
+    const url = new URL(endpoint);
+    url.searchParams.set("payload", JSON.stringify(payload));
 
     iframe.name = frameName;
     iframe.hidden = true;
-    form.method = "POST";
-    form.action = endpoint;
-    form.target = frameName;
-    form.hidden = true;
-    input.type = "hidden";
-    input.name = "payload";
-    input.value = JSON.stringify(payload);
 
     const cleanup = () => {
-      form.remove();
       iframe.remove();
     };
 
@@ -270,9 +262,8 @@ function postToAppsScript(endpoint, payload) {
       resolve();
     });
 
-    form.append(input);
-    document.body.append(iframe, form);
-    form.submit();
+    iframe.src = url.toString();
+    document.body.append(iframe);
   });
 }
 
