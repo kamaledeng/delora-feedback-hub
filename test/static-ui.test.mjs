@@ -22,6 +22,17 @@ test("submission flow has submit, thank you, share, and disconnect controls", as
   assert.match(html, /id="submittedSheet"/);
 });
 
+test("primary feedback actions stay focused on submit only", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const actionsMarkup = html.match(/<div class="summary-actions"[\s\S]*?<\/div>/)?.[0] || "";
+
+  assert.match(actionsMarkup, /id="sendToSheet"[\s\S]*Submit Feedback/);
+  assert.doesNotMatch(actionsMarkup, /Copy Feedback/);
+  assert.doesNotMatch(actionsMarkup, /Copy Sheet Row/);
+  assert.doesNotMatch(actionsMarkup, /Download CSV/);
+  assert.doesNotMatch(actionsMarkup, /Share to X/);
+});
+
 test("Apps Script code accepts form payload submissions", async () => {
   const code = await readFile(new URL("../google-apps-script/Code.gs", import.meta.url), "utf8");
 

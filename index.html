@@ -123,13 +123,7 @@
           </div>
           <textarea id="summary" readonly></textarea>
           <div class="summary-actions">
-            <button id="copyFeedback" type="button">Copy Feedback</button>
-            <button id="copySheetRow" type="button">Copy Sheet Row</button>
-            <button id="downloadCsv" type="button">Download CSV</button>
             <button id="sendToSheet" class="button--primary" type="button">Submit Feedback</button>
-            <button id="shareXBottom" onclick="document.querySelector('#shareX').click()" type="button">
-              Share to X
-            </button>
           </div>
           <section id="submitSuccess" class="submit-success" aria-live="polite" hidden>
             <p class="eyebrow">Feedback submitted</p>
@@ -158,7 +152,7 @@
               <li>Paste the Apps Script code into your Google project.</li>
               <li>Deploy it as a Web App and copy the URL ending in <span>/exec</span>.</li>
               <li>Paste that URL above, answer the survey, then click <span>Submit Feedback</span>.</li>
-              <li>Use <span>Share to X</span> after the feedback row appears in your sheet.</li>
+              <li>After submit succeeds, use <span>Share to X</span> from the thank-you panel.</li>
             </ol>
           </div>
         </aside>

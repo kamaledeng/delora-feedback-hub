@@ -6,9 +6,7 @@ import {
   PUBLIC_SPREADSHEET_URL,
   buildFeedbackSummary,
   buildSubmittedMessage,
-  buildSpreadsheetCsv,
   buildSpreadsheetPayload,
-  buildSpreadsheetTsv,
   buildShareUrl,
   chainLabelFromHex,
   formatAddress,
@@ -36,9 +34,6 @@ const elements = {
   questions: document.querySelector("#questions"),
   progress: document.querySelector("#progress"),
   summary: document.querySelector("#summary"),
-  copyFeedback: document.querySelector("#copyFeedback"),
-  copySheetRow: document.querySelector("#copySheetRow"),
-  downloadCsv: document.querySelector("#downloadCsv"),
   appsScriptUrl: document.querySelector("#appsScriptUrl"),
   sendToSheet: document.querySelector("#sendToSheet"),
   sheetStatus: document.querySelector("#sheetStatus"),
@@ -174,14 +169,6 @@ function disconnectWallet() {
   updateSummary();
 }
 
-async function copyFeedback() {
-  await navigator.clipboard.writeText(elements.summary.value);
-  elements.copyFeedback.textContent = "Copied";
-  setTimeout(() => {
-    elements.copyFeedback.textContent = "Copy Feedback";
-  }, 1400);
-}
-
 function spreadsheetMeta() {
   return {
     ...state.wallet,
@@ -193,27 +180,6 @@ function spreadsheetMeta() {
   };
 }
 
-async function copySpreadsheetRow() {
-  await navigator.clipboard.writeText(buildSpreadsheetTsv(state.answers, spreadsheetMeta()));
-  elements.copySheetRow.textContent = "Copied Row";
-  setTimeout(() => {
-    elements.copySheetRow.textContent = "Copy Sheet Row";
-  }, 1400);
-}
-
-function downloadCsv() {
-  const csv = buildSpreadsheetCsv(state.answers, spreadsheetMeta());
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = `delora-feedback-${new Date().toISOString().slice(0, 10)}.csv`;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
-}
-
 function init() {
   renderResources();
   renderChainContext();
@@ -222,9 +188,6 @@ function init() {
 
   elements.connectWallet.addEventListener("click", connectWallet);
   elements.disconnectWallet.addEventListener("click", disconnectWallet);
-  elements.copyFeedback.addEventListener("click", copyFeedback);
-  elements.copySheetRow.addEventListener("click", copySpreadsheetRow);
-  elements.downloadCsv.addEventListener("click", downloadCsv);
   elements.discordUsername.value = localStorage.getItem("deloraDiscordUsername") || "";
   elements.xUsername.value = localStorage.getItem("deloraXUsername") || "";
   elements.publicSheetLink.href = PUBLIC_SPREADSHEET_URL;
