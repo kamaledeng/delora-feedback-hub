@@ -22,6 +22,13 @@ test("submission flow has submit, thank you, share, and disconnect controls", as
   assert.match(html, /id="submittedSheet"/);
 });
 
+test("summary panel does not show a generated feedback output textarea", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+
+  assert.doesNotMatch(html, /Generated Feedback/);
+  assert.doesNotMatch(html, /<textarea id="summary"/);
+});
+
 test("primary feedback actions stay focused on submit only", async () => {
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const actionsMarkup = html.match(/<div class="summary-actions"[\s\S]*?<\/div>/)?.[0] || "";

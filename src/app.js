@@ -4,7 +4,6 @@ import {
   DELORA_RESOURCES,
   FEEDBACK_QUESTIONS,
   PUBLIC_SPREADSHEET_URL,
-  buildFeedbackSummary,
   buildSubmittedMessage,
   buildSpreadsheetPayload,
   buildShareUrl,
@@ -33,7 +32,6 @@ const elements = {
   resources: document.querySelector("#resources"),
   questions: document.querySelector("#questions"),
   progress: document.querySelector("#progress"),
-  summary: document.querySelector("#summary"),
   appsScriptUrl: document.querySelector("#appsScriptUrl"),
   sendToSheet: document.querySelector("#sendToSheet"),
   sheetStatus: document.querySelector("#sheetStatus"),
@@ -107,10 +105,6 @@ function updateSummary() {
   const answered = Object.keys(state.answers).length;
   const total = FEEDBACK_QUESTIONS.length;
   elements.progress.textContent = `${answered}/${total} answered`;
-  elements.summary.value = buildFeedbackSummary(state.answers, {
-    ...state.wallet,
-    ...state.identity,
-  });
 }
 
 function syncIdentity() {
